@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>All Tracks Timing — Chronométrage Sportif Automobile</title>
+  <meta name="description" content="All Tracks Timing (A2T) — Chronométrage sportif automobile professionnel : Rallycross, préparation d'événements, gestion des classements, formation.">
+  <meta name="theme-color" content="#0E1525">
+  <meta property="og:title" content="All Tracks Timing — Chronométrage Sportif Automobile">
+  <meta property="og:description" content="Solutions pro de chronométrage : Rallycross, préparation amont, résultats et classements, formation.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="/images/og-a2t.jpg">
+  <link rel="icon" href="/favicon.ico">
+
+  <style>
+    :root{
+      /* ---- Palette A2T (ajustée pour rappeler le logo) ----
+         Modifie facilement ces 4 valeurs si tu veux une nuance différente. */
+      --brand-1: #0D1220;   /* fond principal sombre institutionnel */
+      --brand-2: #121A2E;   /* nuance pour sections */
+      --accent:  #E12D2D;   /* rouge moderne (accent principal A2T) */
+      --accent-2:#11A6A0;   /* accent secondaire froid/tech */
+      --text:    #ECF2FF;   /* texte sur fond sombre */
+      --muted:   #A9B4C7;   /* texte secondaire */
+      --card:    #0F1B31;   /* cartes */
+      --line:    rgba(255,255,255,.08);
+    }
+
+    /* Reset minimal & typographie */
+    *,*::before,*::after{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", sans-serif;
+      color:var(--text); background: linear-gradient(180deg, var(--brand-1), #0B1220 45%, var(--brand-2));
+      -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+    }
+    img{max-width:100%; height:auto; display:block}
+    a{color:inherit; text-decoration:none}
+    .container{width:min(1100px, 92vw); margin-inline:auto}
+
+    /* Header */
+    header{
+      position:sticky; top:0; backdrop-filter:saturate(150%) blur(10px);
+      background: linear-gradient(180deg, rgba(10,15,25,.9), rgba(10,15,25,.6));
+      border-bottom:1px solid var(--line);
+      z-index:50;
+    }
+    .nav{display:flex; align-items:center; justify-content:space-between; padding:14px 0}
+    .brand{display:flex; align-items:center; gap:12px}
+    .brand img.logo{width:44px; height:44px; border-radius:10px; background:#fff; object-fit:contain;}
+    .brand .name{font-weight:700; letter-spacing:.3px}
+    .lang-switch{display:flex; gap:8px}
+    .lang-switch button{background:transparent; color:var(--text); border:1px solid var(--line); border-radius:10px; padding:6px 10px; cursor:pointer}
+    .lang-switch button.active{background:var(--accent); border-color:transparent}
+    .nav a.cta{padding:10px 16px; border:1px solid var(--line); border-radius:12px}
+    .nav a.cta:hover{border-color:transparent; background:var(--accent); box-shadow:0 6px 18px rgba(225,45,45,.28)}
+
+    /* Hero */
+    .hero{position:relative; padding:84px 0 64px; overflow:hidden}
+    .hero-grid{display:grid; grid-template-columns:1.15fr .85fr; gap:32px; align-items:center}
+    .eyebrow{display:inline-block; font-size:.85rem; color:var(--muted); letter-spacing:.12em; text-transform:uppercase; border:1px solid var(--line); padding:6px 10px; border-radius:999px}
+    h1{font-size:clamp(28px, 5vw, 44px); line-height:1.1; margin:16px 0 14px}
+    .lead{font-size:clamp(16px, 2.2vw, 18px); color:#D6DEF0; max-width:62ch}
+    .hero-cta{display:flex; gap:12px; margin-top:22px}
+    .btn{display:inline-flex; align-items:center; gap:10px; padding:12px 18px; border-radius:14px; border:1px solid var(--line)}
+    .btn.primary{background:var(--accent); border-color:transparent; font-weight:600}
+    .btn.primary:hover{transform:translateY(-1px); box-shadow:0 10px 30px rgba(225,45,45,.25)}
+    .btn.secondary:hover{border-color:var(--accent-2)}
+
+    /* Section */
+    section{padding:56px 0; border-top:1px solid var(--line)}
+    section .section-head{display:flex; align-items:end; justify-content:space-between; gap:18px; margin-bottom:26px}
+    h2{font-size:clamp(22px, 3.6vw, 30px); margin:0}
+    p.section-sub{color:var(--muted); max-width:70ch}
+
+    /* Cards */
+    .cards{display:grid; grid-template-columns:repeat(3, 1fr); gap:18px}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,.02), rgba(255,255,255,.01)); border:1px solid var(--line); border-radius:18px; padding:18px}
+    .card h3{margin:6px 0 8px; font-size:18px}
+    .card p{color:#D6DEF0}
+    .badge{display:inline-block; font-size:.78rem; color:#CFE7FF; border:1px solid var(--line); padding:6px 10px; border-radius:999px; margin-bottom:8px}
+
+    /* Feature rows */
+    .feature{display:grid; grid-template-columns:1fr 1fr; gap:24px; align-items:center; margin-top:8px}
+    .feature .panel{background:linear-gradient(180deg, rgba(255,255,255,.02), rgba(255,255,255,.01)); border:1px solid var(--line); border-radius:18px; padding:22px}
+
+    /* Contact */
+    .contact-grid{display:grid; grid-template-columns:1.1fr .9fr; gap:22px}
+    .contact-card{background:linear-gradient(180deg, rgba(255,255,255,.02), rgba(255,255,255,.01)); border:1px solid var(--line); border-radius:18px; padding:18px}
+    .list{display:grid; gap:10px; padding:0; margin:12px 0 0; list-style:none}
+    .list li{display:flex; align-items:start; gap:10px}
+
+    /* Footer */
+    footer{padding:28px 0 46px; border-top:1px solid var(--line); color:var(--muted); font-size:.95rem}
+
+    /* Responsive */
+    @media (max-width: 980px){
+      .hero-grid, .feature, .contact-grid{grid-template-columns:1fr}
+      .cards{grid-template-columns:1fr 1fr}
+    }
+    @media (max-width: 680px){
+      .cards{grid-template-columns:1fr}
+      .nav a.cta{display:none}
+    }
+    /* Langues */
+    [data-lang]{display:none}
+    [data-lang].active{display:block}
+  </style>
+</head>
+<body>
+  <!-- ===== Header / Nav ===== -->
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <!-- Remplacez src par le chemin de votre logo A2T -->
+        <img class="logo" src="images/logo-a2t.png" alt="Logo A2T" />
+        <div class="name">All Tracks Timing</div>
+      </div>
+      <nav>
+        <a href="#services" class="cta">Services</a>
+        <a href="#contact" class="cta">Contact</a>
+        <div class="lang-switch">
+        <button id="btn-fr" class="active" aria-pressed="true">FR</button>
+        <button id="btn-en" aria-pressed="false">EN</button>
+      </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===== Hero ===== -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow" data-lang="fr" class="active">Chronométrage sportif automobile</span>
+        <span class="eyebrow" data-lang="en">Professional motorsport timing</span>
+        <h1 data-lang="fr" class="active">Précision & fiabilité pour vos événements — Rallycross, circuits et compétitions auto</h1>
+        <h1 data-lang="en">Accuracy & reliability for your events — Rallycross, circuits and car racing</h1>
+        <p class="lead" data-lang="fr" class="active">Nous accompagnons les organisateurs <strong>en amont</strong> (horaires, règlements, engagés) et <strong>sur site</strong> pour garantir des résultats conformes, rapides et exploitables.</p>
+        <p class="lead" data-lang="en">We support organizers <strong>before</strong> (schedules, regulations, entries) and <strong>on site</strong> to deliver compliant, fast and usable results.</p>
+        <div class="hero-cta">
+          <a class="btn primary" href="mailto:contact@alltrackstiming.com?subject=Demande%20d'information%20—%20All%20Tracks%20Timing" data-lang="fr" class="active">Nous contacter</a>
+          <a class="btn primary" href="mailto:contact@alltrackstiming.com?subject=Inquiry%20—%20All%20Tracks%20Timing" data-lang="en">Contact us</a>
+          <a class="btn secondary" href="#services" data-lang="fr" class="active">Découvrir les services</a>
+          <a class="btn secondary" href="#services" data-lang="en">See services</a>
+        </div>
+      </div>
+      <div>
+        <div class="feature">
+          <div class="panel">
+            <span class="badge" data-lang="fr" class="active">Rallycross</span>
+            <span class="badge" data-lang="en">Rallycross</span>
+            <h3 data-lang="fr" class="active">Expertise discipline</h3>
+            <h3 data-lang="en">Discipline expertise</h3>
+            <p data-lang="fr" class="active">Paramétrage spécifique, gestion des manches, grilles et classements globaux. Respect strict du règlement sportif.</p>
+            <p data-lang="en">Specific setup, heats management, grids and global standings. Strict compliance with sporting regulations.</p>
+          </div>
+          <div class="panel">
+            <span class="badge" data-lang="fr" class="active">Amont & Sur site</span>
+            <span class="badge" data-lang="en">Before & On site</span>
+            <h3 data-lang="fr" class="active">Accompagnement complet</h3>
+            <h3 data-lang="en">End-to-end support</h3>
+            <p data-lang="fr" class="active">Préparation des documents, vérification des horaires, traitement des engagés, production des résultats et diffusion.</p>
+            <p data-lang="en">Documents preparation, schedules validation, entries processing, results production and distribution.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Présentation ===== -->
+  <section id="presentation">
+    <div class="container">
+      <div class="section-head">
+        <h2 data-lang="fr" class="active">À propos d'All Tracks Timing</h2>
+        <h2 data-lang="en">About All Tracks Timing</h2>
+        <p class="section-sub" data-lang="fr" class="active">Une approche rigoureuse et orientée terrain pour des compétitions maîtrisées, des données fiables et des classements publiables immédiatement.</p>
+        <p class="section-sub" data-lang="en">A rigorous, field-oriented approach for controlled competitions, reliable data and immediately publishable standings.</p>
+      </div>
+      <div class="feature">
+        <div class="panel">
+          <h3 data-lang="fr" class="active">Notre mission</h3>
+          <h3 data-lang="en">Our mission</h3>
+          <p data-lang="fr" class="active">Offrir aux organisateurs un service de chronométrage <strong>professionnel</strong> couvrant toute la chaîne : préparation, exécution, résultats et archivage. Nous valorisons la clarté, la conformité et la rapidité.</p>
+          <p data-lang="en">Provide organizers with a <strong>professional</strong> timing service covering the entire chain: preparation, execution, results and archiving. We value clarity, compliance and speed.</p>
+        </div>
+        <div class="panel">
+          <h3 data-lang="fr" class="active">Outils</h3>
+          <h3 data-lang="en">Tools</h3>
+          <p data-lang="fr" class="active">Solutions éprouvées (Excel avancé) et <em>logiciel dédié</em> en développement. Export des classements (PDF/CSV), affichage live possible selon configuration.</p>
+          <p data-lang="en">Proven solutions (advanced Excel) and a <em>dedicated software</em> in development. Standings export (PDF/CSV), live display possible depending on setup.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Services ===== -->
+  <section id="services">
+    <div class="container">
+      <div class="section-head">
+        <h2 data-lang="fr" class="active">Services</h2>
+        <h2 data-lang="en">Services</h2>
+        <p class="section-sub" data-lang="fr" class="active">Des prestations modulaires selon vos besoins, avant, pendant et après l'événement.</p>
+        <p class="section-sub" data-lang="en">Modular services tailored to your needs, before, during and after the event.</p>
+      </div>
+      <div class="cards">
+        <div class="card">
+          <span class="badge" data-lang="fr" class="active">Compétition</span>
+          <span class="badge" data-lang="en">Competition</span>
+          <h3 data-lang="fr" class="active">Chronométrage & Classements</h3>
+          <h3 data-lang="en">Timing & Standings</h3>
+          <p data-lang="fr" class="active">Prise de temps, consolidation, contrôles qualité, édition des classements officiels et diffusion organisateur / public.</p>
+          <p data-lang="en">Timekeeping, consolidation, quality checks, official standings editing and distribution to organizer / public.</p>
+        </div>
+        <div class="card">
+          <span class="badge" data-lang="fr" class="active">Préparation</span>
+          <span class="badge" data-lang="en">Preparation</span>
+          <h3 data-lang="fr" class="active">Amont de l'événement</h3>
+          <h3 data-lang="en">Pre‑event</h3>
+          <p data-lang="fr" class="active">Vérification des horaires, gestion des engagés, paramétrage des manches, préparation des templates de résultats.</p>
+          <p data-lang="en">Schedules validation, entries management, heats configuration, results templates preparation.</p>
+        </div>
+        <div class="card">
+          <span class="badge" data-lang="fr" class="active">Méthode</span>
+          <span class="badge" data-lang="en">Method</span>
+          <h3 data-lang="fr" class="active">Conformité réglementaire</h3>
+          <h3 data-lang="en">Regulatory compliance</h3>
+          <p data-lang="fr" class="active">Application stricte des règlements de la discipline (Rallycross notamment) et traçabilité des décisions sportives.</p>
+          <p data-lang="en">Strict application of discipline rules (notably Rallycross) and traceability of sporting decisions.</p>
+        </div>
+        <div class="card">
+          <span class="badge" data-lang="fr" class="active">Data</span>
+          <span class="badge" data-lang="en">Data</span>
+          <h3 data-lang="fr" class="active">Exports & Archivage</h3>
+          <h3 data-lang="en">Exports & Archiving</h3>
+          <p data-lang="fr" class="active">Livrables PDF/CSV, sauvegardes, archivage, mise à disposition post-événement pour les teams et médias.</p>
+          <p data-lang="en">PDF/CSV deliverables, backups, archiving, post‑event availability for teams and media.</p>
+        </div>
+        <div class="card">
+          <span class="badge" data-lang="fr" class="active">Outils</span>
+          <span class="badge" data-lang="en">Tools</span>
+          <h3 data-lang="fr" class="active">Solutions & Formation</h3>
+          <h3 data-lang="en">Solutions & Training</h3>
+          <p data-lang="fr" class="active">Accompagnement sur vos outils, formation utilisateurs, transfert de compétences, procédures écrites.</p>
+          <p data-lang="en">Support on your tools, user training, knowledge transfer, written procedures.</p>
+        </div>
+        <div class="card">
+          <span class="badge" data-lang="fr" class="active">Support</span>
+          <span class="badge" data-lang="en">Support</span>
+          <h3 data-lang="fr" class="active">Assistance organisateur</h3>
+          <h3 data-lang="en">Organizer assistance</h3>
+          <p data-lang="fr" class="active">Hotline pendant l'événement, corrections rapides, publications mises à jour, communication claire.</p>
+          <p data-lang="en">Hotline during the event, swift fixes, updated publications, clear communication.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Références / arguments ===== -->
+  <section id="why">
+    <div class="container">
+      <div class="section-head">
+        <h2 data-lang="fr" class="active">Pourquoi nous choisir</h2>
+        <h2 data-lang="en">Why choose us</h2>
+        <p class="section-sub" data-lang="fr" class="active">Fiabilité, lisibilité des résultats et rigueur procédurale — avec un interlocuteur unique.</p>
+        <p class="section-sub" data-lang="en">Reliability, readable results and procedural rigor — with a single point of contact.</p>
+      </div>
+      <div class="feature">
+        <div class="panel">
+          <h3 data-lang="fr" class="active">Fiabilité & précision</h3>
+          <h3 data-lang="en">Reliability & precision</h3>
+          <p data-lang="fr" class="active">Procédures éprouvées, contrôles croisés et reporting clair. Objectif : des résultats indiscutables.</p>
+          <p data-lang="en">Proven procedures, cross‑checks and clear reporting. Goal: indisputable results.</p>
+        </div>
+        <div class="panel">
+          <h3 data-lang="fr" class="active">Communication</h3>
+          <h3 data-lang="en">Communication</h3>
+          <p data-lang="fr" class="active">Documents propres, chartés et cohérents. Diffusion rapide aux officiels, teams, médias et public.</p>
+          <p data-lang="en">Clean, branded and consistent documents. Fast distribution to officials, teams, media and public.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Contact ===== -->
+  <section id="contact">
+    <div class="container">
+      <div class="section-head">
+        <h2 data-lang="fr" class="active">Contact</h2>
+        <h2 data-lang="en">Contact</h2>
+        <p class="section-sub" data-lang="fr" class="active">Expliquez-nous votre événement (dates, discipline, format). Réponse rapide.</p>
+        <p class="section-sub" data-lang="en">Tell us about your event (dates, discipline, format). Quick reply.</p>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-card">
+          <h3 data-lang="fr" class="active">Coordonnées</h3>
+          <h3 data-lang="en">Details</h3>
+          <ul class="list">
+            <li>📧 <a href="mailto:contact@alltrackstiming.com">contact@alltrackstiming.com</a></li>
+            <li>📞 <a href="tel:+33XXXXXXXXX">+33 X XX XX XX XX</a></li>
+            <li data-lang="fr" class="active">🌍 Intervention : France & Europe</li>
+            <li data-lang="en">🌍 Coverage: France & Europe</li>
+          </ul>
+          <div class="hero-cta" style="margin-top:16px">
+            <a class="btn primary" href="mailto:contact@alltrackstiming.com?subject=Demande%20—%20Chronom%C3%A9trage" data-lang="fr" class="active">Demander un devis</a>
+            <a class="btn primary" href="mailto:contact@alltrackstiming.com?subject=Request%20—%20Timing" data-lang="en">Request a quote</a>
+            <a class="btn secondary" href="assets/A2T-Plaquette.pdf" download data-lang="fr" class="active">Télécharger la plaquette</a>
+            <a class="btn secondary" href="assets/A2T-Brochure.pdf" download data-lang="en">Download brochure</a>
+          </div>
+        </div>
+        <div class="contact-card">
+          <h3 data-lang="fr" class="active">Mentions rapides</h3>
+          <h3 data-lang="en">At a glance</h3>
+          <p data-lang="fr" class="active">All Tracks Timing (A2T) — Chronométrage sportif automobile, spécialisé Rallycross. Solutions de préparation, exécution et publication des résultats, formation et assistance.</p>
+          <p data-lang="en">All Tracks Timing (A2T) — Motorsport timing, specialized in Rallycross. Services for preparation, execution and results publication, training and assistance.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container" style="display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap">
+      <div>© <span id="year"></span> All Tracks Timing — Tous droits réservés.</div>
+      <div>Design institutionnel avec une touche moderne.</div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+  <script>
+    const els = document.querySelectorAll('[data-lang]');
+    const btnFr = document.getElementById('btn-fr');
+    const btnEn = document.getElementById('btn-en');
+    function setLang(lang){
+      els.forEach(el=>{ el.classList.toggle('active', el.getAttribute('data-lang')===lang); });
+      btnFr.classList.toggle('active', lang==='fr');
+      btnFr.setAttribute('aria-pressed', String(lang==='fr'));
+      btnEn.classList.toggle('active', lang==='en');
+      btnEn.setAttribute('aria-pressed', String(lang==='en'));
+    }
+    btnFr.addEventListener('click', ()=>setLang('fr'));
+    btnEn.addEventListener('click', ()=>setLang('en'));
+    // langue par défaut
+    setLang('fr');
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
